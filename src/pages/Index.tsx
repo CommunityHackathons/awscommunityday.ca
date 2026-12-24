@@ -301,10 +301,12 @@ const Index = () => {
                   <div className="pb-1 text-right"><p className="font-mono text-xs text-accent">2027 · INVEST OTTAWA</p><h2 className="mt-2 text-2xl font-bold">AWS North America<br />Women's Summit</h2></div>
                 </div>
                 <div className="mt-6 grid gap-4 font-mono text-xs text-muted-foreground">
-                  <div className="flex items-center justify-between"><span>MAR 06 · 2027</span><a href="#womens-summit" className="text-foreground hover:text-accent">Agenda &amp; sponsorship</a></div>
                   <div className="flex items-center justify-between"><span>AUG 20–21 · 2027</span><span className="text-foreground">Community Day + Hackathon</span></div>
                 </div>
-                <a href="/events" className="mt-7 inline-flex items-center font-mono text-sm font-semibold text-accent hover:text-foreground">View the calendar <ArrowRight className="ml-2 h-4 w-4" /></a>
+                <div className="mt-7 flex flex-wrap gap-x-6 gap-y-3">
+                  <a href="#womens-summit" className="inline-flex items-center font-mono text-sm font-semibold text-accent hover:text-foreground">Agenda &amp; sponsorship <ArrowRight className="ml-2 h-4 w-4" /></a>
+                  <a href="/events" className="inline-flex items-center font-mono text-sm font-semibold text-muted-foreground hover:text-foreground">View the calendar <ArrowRight className="ml-2 h-4 w-4" /></a>
+                </div>
               </div>
             </div>
           </div>
@@ -332,7 +334,7 @@ const Index = () => {
             <div className="animate-fade-up">
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/30 bg-primary/10 backdrop-blur-sm mb-8">
                 <Sparkles className="w-4 h-4 text-accent" />
-                <span className="font-mono text-xs uppercase tracking-widest text-foreground">Registration open · November 22, 2026</span>
+                <span className="font-mono text-xs uppercase tracking-widest text-foreground">Past event · Held November 22, 2026</span>
               </div>
 
               <img src={awsLogo} alt="AWS" className="h-8 md:h-10 mb-6 invert brightness-0 invert opacity-90" />
@@ -362,7 +364,9 @@ const Index = () => {
               </div>
 
               <div className="flex flex-wrap gap-4 mb-4">
-                <RegistrationButton className="h-14 w-full max-w-full px-5 text-base sm:w-[320px]" />
+                <Button asChild size="lg" className="h-14 bg-gradient-primary px-8 text-base hover:opacity-95">
+                  <a href="#womens-summit">Next event: Women's Summit <ArrowRight className="ml-2 h-5 w-5" /></a>
+                </Button>
                 <Button asChild size="lg" className="text-base h-14 px-8 bg-background/20 backdrop-blur-sm border border-accent/50 shadow-[0_0_15px_rgba(146,119,255,0.15)] hover:shadow-[0_0_25px_rgba(146,119,255,0.3)] hover:border-accent/80 hover:bg-accent/10 transition-all duration-300">
                   <a href="/events">
                     View all events <Calendar className="ml-2 w-5 h-5" />

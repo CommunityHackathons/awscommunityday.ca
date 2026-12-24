@@ -48,7 +48,7 @@ const WomensSummit = () => (
               </a>
             </Button>
           </div>
-          <p className="mt-4 text-sm text-muted-foreground">Interested in sponsoring? Use "Contact" on the organizer's page to reach the team.</p>
+          <p className="mt-4 max-w-md text-sm text-muted-foreground">Sponsorship opens the organizer's Eventbrite page: use <span className="text-foreground">Contact</span> there to reach the team.</p>
         </div>
 
         <div>
