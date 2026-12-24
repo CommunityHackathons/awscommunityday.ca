@@ -4,9 +4,7 @@ import { useState } from "react";
 import awsLogo from "@/assets/aws-logo.svg";
 import heroBg from "@/assets/hero-bg.jpg";
 import CommunityHeader from "@/components/CommunityHeader";
-import RegistrationButton, { LEADERSHIP_DAY_URL } from "@/components/RegistrationButton";
-
-const EVENTBRITE_URL = LEADERSHIP_DAY_URL;
+import RegistrationButton, { LEADERSHIP_DAY_URL, WOMENS_SUMMIT_URL } from "@/components/RegistrationButton";
 
 const events = [
   {
@@ -18,8 +16,9 @@ const events = [
     title: "AWS Leadership Community Day",
     location: "Ottawa, Ontario, Canada",
     type: "Community Day",
-    href: EVENTBRITE_URL,
-    status: "Registration open",
+    href: LEADERSHIP_DAY_URL,
+    status: "Past event",
+    past: true,
   },
   {
     id: "women-aws-summit",
@@ -27,11 +26,12 @@ const events = [
     month: "MAR",
     days: "06",
     date: "March 6, 2027",
-    title: "Women AWS Summit",
-    subtitle: "North America - Eastern Canada Edition",
-    location: "Eastern Canada",
+    title: "AWS North America Women's Summit 2027",
+    subtitle: "Eastern Canada Flagship Edition · 9:00 AM – 5:00 PM",
+    location: "Invest Ottawa, 7 Bayview Yards, Ottawa",
     type: "Summit",
-    status: "Details coming soon",
+    href: WOMENS_SUMMIT_URL,
+    status: "Registration open",
   },
   {
     id: "community-day-hackathon",
@@ -50,7 +50,9 @@ type Filter = "All" | "Community Day" | "Summit" | "Hackathon";
 
 const Events = () => {
   const [filter, setFilter] = useState<Filter>("All");
-  const filteredEvents = events.filter((event) => filter === "All" || event.type === filter);
+  // Past events live in the 2026 archive on the home page, not under "Upcoming events".
+  const upcoming = events.filter((event) => !("past" in event && event.past));
+  const filteredEvents = upcoming.filter((event) => filter === "All" || event.type === filter);
   const years = [...new Set(filteredEvents.map((event) => event.year))];
 
   return (
@@ -71,7 +73,7 @@ const Events = () => {
               <h1 className="text-5xl font-bold leading-tight md:text-7xl">COMMUNITY<br /><span className="text-accent">EVENTS</span></h1>
               <p className="mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">More rooms to learn in, more people to build with, and more reasons to come together. Follow the next chapter of AWS Community Day Ottawa here.</p>
               <div className="mt-8 flex flex-wrap gap-5 font-mono text-sm text-muted-foreground">
-                <span className="flex items-center gap-2"><CalendarDays className="h-4 w-4 text-accent" /> Three events listed</span>
+                <span className="flex items-center gap-2"><CalendarDays className="h-4 w-4 text-accent" /> {upcoming.length} upcoming events</span>
                 <span className="flex items-center gap-2"><MapPin className="h-4 w-4 text-accent" /> Ottawa & Eastern Canada</span>
                 <span className="flex items-center gap-2"><Users className="h-4 w-4 text-accent" /> Community-led</span>
               </div>
@@ -91,8 +93,8 @@ const Events = () => {
                   <Network className="h-6 w-6 text-accent" />
                   <span className="mt-2 font-mono text-[10px] uppercase tracking-widest text-muted-foreground">Ottawa<br />community</span>
                 </div>
-                <div className="absolute left-1/2 top-0 -translate-x-1/2 rounded-full border border-primary/40 bg-card/90 px-4 py-2 font-mono text-xs text-foreground shadow-card">NOV 22 · Leadership Day</div>
-                <div className="absolute bottom-5 left-0 rounded-full border border-accent/40 bg-card/90 px-4 py-2 font-mono text-xs text-foreground shadow-card">MAR 06 · Women AWS Summit</div>
+                <div className="absolute left-1/2 top-0 -translate-x-1/2 rounded-full border border-primary/40 bg-card/90 px-4 py-2 font-mono text-xs text-foreground shadow-card">MAR 06 · Women's Summit</div>
+                <div className="absolute bottom-5 left-0 rounded-full border border-accent/40 bg-card/90 px-4 py-2 font-mono text-xs text-foreground shadow-card">NOV 22 · Leadership Day</div>
                 <div className="absolute bottom-5 right-0 rounded-full border border-primary/40 bg-card/90 px-4 py-2 font-mono text-xs text-foreground shadow-card">AUG 20–21 · Hackathon</div>
               </div>
             </div>

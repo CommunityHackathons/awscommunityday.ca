@@ -3,6 +3,7 @@ import { Calendar, MapPin, ArrowRight, Code2, Users, Trophy, Rocket, Sparkles, N
 import { useState, useEffect, useCallback } from "react";
 import CommunityHeader from "@/components/CommunityHeader";
 import RegistrationButton from "@/components/RegistrationButton";
+import WomensSummit from "@/components/WomensSummit";
 import heroBg from "@/assets/hero-bg.jpg";
 import awsLogo from "@/assets/aws-logo.svg";
 import headshotGarima from "@/assets/headshots/Garima_bajpai.png";
@@ -280,7 +281,7 @@ const Index = () => {
               <h1 className="text-5xl md:text-7xl font-bold tracking-tight leading-tight">AWS COMMUNITY<br /><span className="text-accent">OTTAWA</span></h1>
               <p className="mt-6 max-w-2xl text-lg md:text-xl text-muted-foreground leading-relaxed">The next chapter starts with builders, leaders, and practitioners coming together to learn, share, and make useful things happen in the cloud.</p>
               <div className="mt-8 flex flex-wrap gap-6 text-sm font-mono text-muted-foreground">
-                <span className="flex items-center gap-2"><Calendar className="w-4 h-4 text-accent" /> Next event · November 22, 2026</span>
+                <span className="flex items-center gap-2"><Calendar className="w-4 h-4 text-accent" /> Next event · March 6, 2027</span>
                 <span className="flex items-center gap-2"><MapPin className="w-4 h-4 text-accent" /> Ottawa, Ontario</span>
                 <span className="flex items-center gap-2"><Users className="w-4 h-4 text-accent" /> Community-led</span>
               </div>
@@ -296,11 +297,11 @@ const Index = () => {
               <div className="border border-accent/30 bg-card/70 p-7 shadow-elevated backdrop-blur-sm">
                 <p className="font-mono text-xs uppercase tracking-widest text-accent">Next up</p>
                 <div className="mt-5 flex items-end justify-between gap-6 border-b border-border pb-6">
-                  <div><p className="font-mono text-sm text-muted-foreground">NOVEMBER</p><strong className="text-6xl font-bold leading-none">22</strong></div>
-                  <div className="pb-1 text-right"><p className="font-mono text-xs text-accent">2026 · OTTAWA</p><h2 className="mt-2 text-2xl font-bold">AWS Leadership<br />Community Day</h2></div>
+                  <div><p className="font-mono text-sm text-muted-foreground">MARCH</p><strong className="text-6xl font-bold leading-none">06</strong></div>
+                  <div className="pb-1 text-right"><p className="font-mono text-xs text-accent">2027 · INVEST OTTAWA</p><h2 className="mt-2 text-2xl font-bold">AWS North America<br />Women's Summit</h2></div>
                 </div>
                 <div className="mt-6 grid gap-4 font-mono text-xs text-muted-foreground">
-                  <div className="flex items-center justify-between"><span>MAR 06 · 2027</span><span className="text-foreground">Women AWS Summit</span></div>
+                  <div className="flex items-center justify-between"><span>MAR 06 · 2027</span><a href="#womens-summit" className="text-foreground hover:text-accent">Agenda &amp; sponsorship</a></div>
                   <div className="flex items-center justify-between"><span>AUG 20–21 · 2027</span><span className="text-foreground">Community Day + Hackathon</span></div>
                 </div>
                 <a href="/events" className="mt-7 inline-flex items-center font-mono text-sm font-semibold text-accent hover:text-foreground">View the calendar <ArrowRight className="ml-2 h-4 w-4" /></a>
@@ -309,6 +310,9 @@ const Index = () => {
           </div>
         </div>
       </section>
+
+      {/* NEXT EVENT: WOMEN'S SUMMIT */}
+      <WomensSummit />
 
       {/* FEATURED EVENT */}
       <section id="leadership-day" className="relative min-h-screen flex items-center overflow-hidden pt-36 md:pt-28 border-t border-border">

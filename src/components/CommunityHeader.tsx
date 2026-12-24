@@ -1,11 +1,12 @@
-import RegistrationButton, { LEADERSHIP_DAY_URL } from "@/components/RegistrationButton";
+import RegistrationButton, { WOMENS_SUMMIT_URL } from "@/components/RegistrationButton";
 import { ArrowRight } from "lucide-react";
 
-export { LEADERSHIP_DAY_URL } from "@/components/RegistrationButton";
+export { LEADERSHIP_DAY_URL, WOMENS_SUMMIT_URL } from "@/components/RegistrationButton";
 
 const navigation = [
   { id: "home", label: "Home", href: "/#top" },
   { id: "events", label: "Events", href: "/events" },
+  { id: "summit", label: "Women's Summit", href: "/#womens-summit" },
   { id: "leadership", label: "Leadership Day", href: "/#leadership-day" },
   { id: "archive", label: "2026 Archive", href: "/#2026-archive" },
   { id: "agenda", label: "Agenda", href: "/#agenda" },
@@ -44,15 +45,15 @@ const CommunityHeader = ({ active }: CommunityHeaderProps) => (
       </div>
     </div>
     <div className="events-registration-ticker">
-      <a href={LEADERSHIP_DAY_URL} target="_blank" rel="noopener noreferrer" className="events-registration-ticker-link" aria-label="Registration is open for AWS Leadership Community Day on November 22, 2026. Reserve your place.">
+      <a href={WOMENS_SUMMIT_URL} target="_blank" rel="noopener noreferrer" className="events-registration-ticker-link" aria-label="Registration is open for the AWS North America Women's Summit on March 6, 2027 in Ottawa. Reserve your place.">
         <span className="events-registration-label">Registration open</span>
         <span className="events-registration-viewport" aria-hidden="true">
           <span className="events-registration-track">
             {[0, 1].map((repeat) => (
               <span key={repeat} className="events-registration-message">
-                <span>AWS Leadership Community Day</span>
-                <span>November 22, 2026</span>
-                <span>Ottawa</span>
+                <span>AWS North America Women's Summit</span>
+                <span>March 6, 2027</span>
+                <span>Invest Ottawa</span>
                 <span className="events-registration-action">Reserve your place <ArrowRight className="h-3.5 w-3.5" /></span>
               </span>
             ))}
