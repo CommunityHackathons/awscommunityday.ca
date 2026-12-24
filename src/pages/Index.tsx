@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Calendar, MapPin, ArrowRight, Code2, Users, Trophy, Rocket, Sparkles, Network, Zap, Camera, Eye, Bot, Activity, Heart, Download } from "lucide-react";
 import { useState, useEffect, useCallback } from "react";
 import CommunityHeader from "@/components/CommunityHeader";
-import RegistrationButton from "@/components/RegistrationButton";
+import RegistrationButton, { WOMENS_SUMMIT_SPONSOR_URL } from "@/components/RegistrationButton";
 import WomensSummit from "@/components/WomensSummit";
 import heroBg from "@/assets/hero-bg.jpg";
 import awsLogo from "@/assets/aws-logo.svg";
@@ -62,10 +62,9 @@ const galleryImages = Object.values(
   import.meta.glob("@/assets/gallery/*.jpg", { eager: true, import: "default" })
 ) as string[];
 
-const CONF_URL = "https://www.eventbrite.com/e/aws-community-day-ottawa-tickets-1987796160827";
 const COMMUNITY_DAY_LABEL = "Community Day";
 const HACK_URL = "https://communityhackathons.com";
-const VENUE = "Invest Ottawa, 7 Bayview Rd, Ottawa, ON";
+const VENUE = "Invest Ottawa, 7 Bayview Yards, Ottawa, ON";
 const EVENT_DATE = "August 21–22, 2026";
 const FULL_STACK_URL = "https://www.youtube.com/watch_videos?video_ids=8aHXhAlylQc&type=0&title=The+Full+Stack+%E2%80%94%C2%A0it%27s+about+more+than+frontend+%26+backend+%E2%80%A2+Season+1";
 
@@ -503,8 +502,8 @@ const Index = () => {
       <section id="tracks" className="py-24 md:py-32">
         <div className="container mx-auto px-6">
           <div className="max-w-3xl mb-16">
-            <span className="font-mono text-xs uppercase tracking-widest text-accent">02 / Tracks</span>
-            <h2 className="text-4xl md:text-5xl font-bold mt-4">Choose your adventure. Or do both.</h2>
+            <span className="font-mono text-xs uppercase tracking-widest text-accent">02 / Tracks · 2026</span>
+            <h2 className="text-4xl md:text-5xl font-bold mt-4">Two tracks. Many chose both.</h2>
           </div>
 
           <div className="grid md:grid-cols-2 gap-6 lg:gap-8">
@@ -531,8 +530,8 @@ const Index = () => {
                   ))}
                 </ul>
                 <Button asChild className="bg-gradient-primary hover:opacity-90 border-0 w-full h-12">
-                  <a href={CONF_URL} target="_blank" rel="noopener noreferrer">
-                    Register for Community Day <ArrowRight className="ml-2 w-4 h-4" />
+                  <a href="#agenda">
+                    See the 2026 Community Day agenda <ArrowRight className="ml-2 w-4 h-4" />
                   </a>
                 </Button>
               </div>
@@ -562,7 +561,7 @@ const Index = () => {
                 </ul>
                 <Button asChild variant="outline" className="w-full h-12 border-accent/40 bg-accent/5 hover:bg-accent/15 text-foreground">
                   <a href={HACK_URL} target="_blank" rel="noopener noreferrer">
-                    Register for Hackathon <ArrowRight className="ml-2 w-4 h-4" />
+                    Visit Community Hackathons <ArrowRight className="ml-2 w-4 h-4" />
                   </a>
                 </Button>
               </div>
@@ -698,8 +697,8 @@ const Index = () => {
         <div className="container mx-auto px-6">
           <div className="max-w-5xl mx-auto">
             <div className="text-center mb-16">
-              <span className="font-mono text-xs uppercase tracking-widest text-accent">07 / Sponsors</span>
-              <h2 className="text-4xl md:text-5xl font-bold mt-4 mb-6">Our sponsors & partners.</h2>
+              <span className="font-mono text-xs uppercase tracking-widest text-accent">07 / Sponsors · 2026</span>
+              <h2 className="text-4xl md:text-5xl font-bold mt-4 mb-6">Our 2026 sponsors & partners.</h2>
             </div>
 
             {/* Title Sponsor */}
@@ -828,16 +827,21 @@ const Index = () => {
             {/* Become a Sponsor CTA */}
             <div className="text-center">
               <p className="text-lg text-muted-foreground max-w-2xl mx-auto mb-8">
-                Partner with us to reach Canada's most engaged cloud and AI community.
+                Partner with us at the AWS North America Women's Summit on March 6, 2027, and reach Canada's most engaged cloud and AI community.
               </p>
               <div className="flex flex-wrap gap-4 justify-center">
                 <Button asChild size="lg" className="bg-gradient-primary hover:opacity-90 border-0 text-base h-14 px-8">
-                  <a href={SPONSOR_DECK_URL} download>
-                    <Download className="mr-2 w-5 h-5" /> Download Sponsor Deck
+                  <a href={WOMENS_SUMMIT_SPONSOR_URL} target="_blank" rel="noopener noreferrer">
+                    Sponsor the Women's Summit <ArrowRight className="ml-2 w-5 h-5" />
                   </a>
                 </Button>
                 <Button asChild size="lg" variant="outline" className="text-base h-14 px-8 border-accent/40 bg-accent/5 hover:bg-accent/15">
-                  <a href={`mailto:${SPONSOR_CONTACT_EMAIL}?subject=Sponsorship%20Inquiry%20-%20AWS%20Community%20Day%20Ottawa%202026`}>
+                  <a href={SPONSOR_DECK_URL} download>
+                    <Download className="mr-2 w-5 h-5" /> 2026 sponsor deck
+                  </a>
+                </Button>
+                <Button asChild size="lg" variant="outline" className="text-base h-14 px-8 border-accent/40 bg-accent/5 hover:bg-accent/15">
+                  <a href={`mailto:${SPONSOR_CONTACT_EMAIL}?subject=Sponsorship%20Inquiry%20-%20AWS%20Women%27s%20Summit%202027`}>
                     Contact Us About Sponsorship
                   </a>
                 </Button>
@@ -990,22 +994,15 @@ const Index = () => {
           <div className="max-w-4xl mx-auto text-center">
             <Zap className="w-12 h-12 mx-auto mb-6 text-accent" />
             <h2 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">
-              Ottawa's biggest <span className="text-gradient">cloud + AI</span> weekend.
-              <br />Don't miss it.
+              See you on <span className="text-gradient">March 6, 2027</span>.
             </h2>
             <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto">
-              Whether you're a seasoned cloud architect, DevOps practitioner, or AI enthusiast, this event is your opportunity to connect, learn, and build what's next.
+              The AWS North America Women's Summit comes to Invest Ottawa: keynotes, hands-on labs, founders and funders, and a talent pipeline mixer.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
-              <Button asChild size="lg" className="bg-gradient-primary hover:opacity-90 border-0 text-base h-14 px-8 shadow-glow animate-pulse-glow">
-                <a href={CONF_URL} target="_blank" rel="noopener noreferrer">
-                  Register for Community Day <ArrowRight className="ml-2 w-5 h-5" />
-                </a>
-              </Button>
+              <RegistrationButton className="h-14 w-full max-w-full px-5 text-base sm:w-[320px]" />
               <Button asChild size="lg" variant="outline" className="text-base h-14 px-8 border-accent/40 bg-accent/5 hover:bg-accent/15">
-                <a href={HACK_URL} target="_blank" rel="noopener noreferrer">
-                  Register for Hackathon
-                </a>
+                <a href="#womens-summit">See the agenda</a>
               </Button>
             </div>
           </div>
@@ -1016,9 +1013,9 @@ const Index = () => {
       <footer className="border-t border-border py-12">
         <div className="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-muted-foreground">
           <div className="font-mono">
-            <span className="text-gradient font-bold">awscommunityday</span>/2026 — Community Day + GenAI Hackathon
+            <span className="text-gradient font-bold">awscommunityday</span>/ottawa · Community Day, Women's Summit & Hackathon
           </div>
-          <div>Organized by DevOps + AI Community of Practice · Venue: {VENUE}</div>
+          <div>Organized by DevOps + AI Community of Practice · {VENUE}</div>
         </div>
       </footer>
     </div>

@@ -9,7 +9,7 @@ const navigation = [
   { id: "summit", label: "Women's Summit", href: "/#womens-summit" },
   { id: "leadership", label: "Leadership Day", href: "/#leadership-day" },
   { id: "archive", label: "2026 Archive", href: "/#2026-archive" },
-  { id: "agenda", label: "Agenda", href: "/#agenda" },
+  { id: "agenda", label: "2026 Agenda", href: "/#agenda" },
   { id: "gallery", label: "Gallery", href: "/#gallery" },
   { id: "speakers", label: "Speakers", href: "/#speakers" },
   { id: "sponsors", label: "Sponsors", href: "/#sponsors" },
